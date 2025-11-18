@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>dl91 - Music Player 2.0</title>
+	<script src="https://kit.fontawesome.com/4d4193c63e.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header>
+
+		<!-- Navigation Bar -->
+		<nav>
+
+			<!-- Music Player Logo -->
+			 <div id="brand-logo-container">
+				<img id="brand-logo-img" alt="brand logo">
+				<span>Music Player 2.0</span>
+			 </div>
+			
+			<!-- Search Bar -->
+			<div class="search-bar">
+				<i id="search-icon" class="fa-solid fa-magnifying-glass"></i>
+				<input id="search-input" type="text" placeholder="Search Songs or Playlists" autocomplete="off">
+				<i class="fa-solid clear-icon"></i>
+				
+				<!-- Search results box -->
+				<ul id="search-results-container" class="list-container" hidden></ul>
+			</div>
+
+			<!-- Theme toggle -->
+				<div class="theme-toggle-container">
+					<label class="toggle-btn" for="theme-toggle-btn">
+						<div class="toggle-circle"></div>
+					</label>
+					<p></p>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+
+	<main>
+
+		<!-- All Songs Section -->
+		<div id="all-songs-section">
+			<!-- Filter by artists menu -->
+			<div class="filter-by-container">
+				<p>Filter by Artist: </p>
+				<select id="filter-by-menu">
+					<option value="All">All Songs</option>
+				</select>
+			</div>
+
+			<h1>All Songs <span class="songs-list-count-span"></span></h1>
+
+			<!-- All Songs and Filter Songs Container -->
+			<ul id="all-songs-container" class="list-container"></ul>
+		</div>
+
+
+		<!-- Song Player -->
+		<div id="song-player-container">
+			<!-- Current Song Details Container -->
+			<div id="song-info"></div>
+
+			<!-- Current Song Audio Element -->
+			<audio autoplay controls controlsList="nodownload noplaybackrate" id="player-audio"></audio>
+
+			<!-- Song Player Controls Container -->
+			<div class="song-player-controls">
+				<i id="previous-song-btn" class="fa-solid fa-backward-step"></i>
+				<img class="" alt="add-to-playlist-icon">
+				<i id="next-song-btn" class="fa-solid fa-forward-step"></i>
+			</div>
+
+		</div>
+
+
+		<!-- Playlists Section -->
+		<div id="playlists-container">
+			<!-- Create Playlist Input -->
+			<div class="create-playlist-container">
+				<input id="new-playlist-input" type="text" placeholder="New playlist name" autocomplete="off">
+				<i class="fa-solid clear-icon"></i>
+				<span id="create-playlist-btn"><img alt=""></span>
+			</div>
+			
+			<!-- Current or Selected Playlist Section -->
+			<h1 id="current-playlist-heading">Current Playlist <span></span></h1>
+			<p id="current-playlists-na" class="na-title">
+				No playlist selected.
+			</p>
+			<ul id="current-playlist-container"></ul>
+			
+			<!-- All Playlists Section -->
+			<h1 id="all-playlists-heading">All Playlists <span></span></h1>
+			<p id="all-playlists-na" class="na-title">
+				No playlist created.
+			</p>
+			<ul id="all-playlists-container"></ul>
+		</div>
+	</main>
+
+	<script src="songs.js"></script>
+	<script src="script.js"></script>
+	<script src="utility.js"></script>
+</body>
+</html>
